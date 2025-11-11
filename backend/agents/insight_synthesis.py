@@ -239,7 +239,11 @@ Return JSON format:
             "confidence": confidence_description,  # Human-readable format
             "summary": insight_data.get("summary", ""),
             "key_findings": insight_data.get("key_findings", []),
-            "recommended_actions": insight_data.get("recommended_actions", []),
+            "recommended_actions": self._enhance_llm_recommendations_with_geographic(
+                insight_data.get("recommended_actions", []),
+                findings,
+                context
+            ),
             "evidence_summary": insight_data.get("evidence_summary", ""),
             "supporting_cases": [item.get('id', str(i)) for i, item in enumerate(context.retrieved_data[:10])],
             "created_at": datetime.now().isoformat(),
@@ -251,6 +255,11 @@ Return JSON format:
             "impact_assessment": self._assess_business_impact(findings, context),
             # Insight prioritization
             "priority": self._calculate_priority(findings, context, confidence_score),
+            # Insight categorization (already done via category)
+            # Formatted analytics outputs (FR-021, FR-022, FR-023)
+            "product_comparison_formatted": findings.get('analytics', {}).get('product_comparison_formatted'),
+            "emerging_trend_formatted": findings.get('analytics', {}).get('emerging_trend'),
+            "anomalies_formatted": findings.get('analytics', {}).get('anomalies_formatted'),
         }
     
     def _generate_fallback(self, findings: dict, context: AgentContext) -> dict:
@@ -400,6 +409,32 @@ Return JSON format:
         if pattern_parts:
             key_findings.append(f"Pattern: {' '.join(pattern_parts)}")
         
+        # Product comparison insights (if available)
+        product_comparison = analytics.get('product_comparison_formatted', {})
+        if product_comparison.get('formatted'):
+            key_findings.append(f"Product Comparison: {product_comparison.get('overall_insight', 'Differences detected between products')}")
+            if product_comparison.get('strengths'):
+                for strength in product_comparison['strengths'][:2]:  # Limit to 2
+                    key_findings.append(f"  • {strength}")
+        
+        # Emerging trend alert (if available)
+        emerging_trend = analytics.get('emerging_trend', {})
+        if emerging_trend.get('emerging'):
+            alert_text = f"🚨 EMERGING TREND: {emerging_trend.get('pattern', 'Pattern')} - "
+            alert_text += f"{emerging_trend.get('growth_percentage', 0):.0f}% increase"
+            if emerging_trend.get('novelty_description'):
+                alert_text += f" ({emerging_trend['novelty_description']})"
+            key_findings.insert(0, alert_text)  # Put at top
+        
+        # Statistical anomaly detection (if available)
+        anomalies_formatted = analytics.get('anomalies_formatted', {})
+        if anomalies_formatted.get('formatted') and anomalies_formatted.get('anomalies'):
+            for anomaly_item in anomalies_formatted['anomalies'][:2]:  # Limit to 2
+                anomaly_text = f"⚠️ ANOMALY: {anomaly_item.get('key', 'Period')} - "
+                anomaly_text += f"{anomaly_item.get('value', 0):.0f} complaints "
+                anomaly_text += f"(z-score: {anomaly_item.get('z_score', 0):.1f}, {anomaly_item.get('significance', 'Anomalous')})"
+                key_findings.append(anomaly_text)
+        
         # Demographic pattern (matching example: "primarily elderly patients")
         if demographic_patterns:
             demo = demographic_patterns.get('reporter_ratio', {})
@@ -445,8 +480,12 @@ Return JSON format:
             if context.analysis_type:
                 key_findings.append(f"Analysis type: {context.analysis_type}")
         
-        # Generate recommended actions (matching requirements example format)
+        # Generate recommended actions with formatted geographic business impact
         recommended_actions = []
+        geographic_recommendations = self._generate_geographic_business_recommendations(
+            geographic, temporal, safety_signals_list if isinstance(context.safety_signals, list) else [],
+            findings.get('data_retrieved', 0)
+        )
         
         safety_signals_list = context.safety_signals if isinstance(context.safety_signals, list) else []
         
@@ -465,29 +504,40 @@ Return JSON format:
             
             # Add medical affairs review
             recommended_actions.append("Immediate review by medical affairs team")
-            
-            # Add market communication if geographic concentration
-            if geographic.get('concentrations'):
-                concentrations = geographic['concentrations']
-                if any(p > 50 for p in concentrations.values()):
-                    top_country = max(concentrations.items(), key=lambda x: x[1])[0]
-                    recommended_actions.append(f"Consider {top_country} market communication")
         else:
             # Fallback actions
             if temporal.get('trend') == 'increasing':
                 recommended_actions.append("Monitor trend closely for continued increase")
                 recommended_actions.append("Review underlying causes of increase")
             
-            if geographic.get('concentrations'):
-                concentrations = geographic['concentrations']
-                if any(p > 50 for p in concentrations.values()):
-                    recommended_actions.append("Investigate geographic concentration (>50%)")
-            
             if not recommended_actions:
                 recommended_actions = [
                     "Review retrieved inquiries",
                     "Consider further analysis if needed"
                 ]
+        
+        # Add formatted geographic recommendations
+        if geographic_recommendations.get('country_specific'):
+            recommended_actions.extend(geographic_recommendations['country_specific'])
+        
+        if geographic_recommendations.get('global'):
+            recommended_actions.extend(geographic_recommendations['global'])
+        
+        # Add product comparison opportunities (if available)
+        product_comparison = findings.get('analytics', {}).get('product_comparison_formatted', {})
+        if product_comparison.get('formatted') and product_comparison.get('opportunities'):
+            recommended_actions.extend(product_comparison['opportunities'][:3])  # Limit to 3
+        
+        # Add emerging trend recommendation (if available)
+        emerging_trend = findings.get('analytics', {}).get('emerging_trend', {})
+        if emerging_trend.get('emerging') and emerging_trend.get('recommendation'):
+            recommended_actions.insert(0, f"🚨 URGENT: {emerging_trend['recommendation']}")
+        
+        # Add anomaly detection recommendations (if available)
+        anomalies_formatted = findings.get('analytics', {}).get('anomalies_formatted', {})
+        if anomalies_formatted.get('formatted') and anomalies_formatted.get('business_impact'):
+            impact = anomalies_formatted['business_impact']
+            recommended_actions.append(f"⚠️ Investigate anomaly: {impact.get('description', 'Potential issue detected')}")
         
         # Calculate confidence based on multiple factors
         confidence = 0.6
@@ -607,6 +657,10 @@ Return JSON format:
             # Insight prioritization
             "priority": self._calculate_priority(findings, context, confidence),
             # Insight categorization (already done via category)
+            # Formatted analytics outputs (FR-021, FR-022, FR-023)
+            "product_comparison_formatted": findings.get('analytics', {}).get('product_comparison_formatted'),
+            "emerging_trend_formatted": findings.get('analytics', {}).get('emerging_trend'),
+            "anomalies_formatted": findings.get('analytics', {}).get('anomalies_formatted'),
         }
     
     def _calculate_deadline(self, priority_score: float, priority_level: str) -> str:
@@ -870,6 +924,214 @@ Return JSON format:
         impact["overall_impact_level"] = score_to_level(impact["overall_impact_score"])
         
         return impact
+    
+    def _generate_geographic_business_recommendations(
+        self, 
+        geographic: dict, 
+        temporal: dict, 
+        safety_signals: list,
+        data_volume: int
+    ) -> dict:
+        """
+        Generate formatted geographic business impact recommendations
+        
+        Matches requirements format:
+        - "SPAIN URGENT: Localized educational materials needed"
+        - "GERMANY: Current materials effective, maintain approach"
+        - "GLOBAL: Consider Spanish findings for other metric-system markets"
+        
+        Returns:
+        {
+            "country_specific": ["SPAIN URGENT: ...", "GERMANY: ..."],
+            "global": ["GLOBAL: ..."]
+        }
+        """
+        country_recommendations = []
+        global_recommendations = []
+        
+        if not geographic or not geographic.get('baseline_comparison'):
+            return {
+                "country_specific": [],
+                "global": []
+            }
+        
+        baseline_comparison = geographic.get('baseline_comparison', {})
+        concentrations = geographic.get('concentrations', {})
+        distribution = geographic.get('distribution', {})
+        
+        # Key markets for priority
+        key_markets = ['germany', 'spain', 'france', 'united kingdom', 'uk']
+        
+        # Determine urgency based on multiple factors
+        def calculate_urgency(country: str, percentage: float, comparison_data: dict) -> str:
+            """Calculate urgency level: URGENT, HIGH, MEDIUM, LOW, or None"""
+            urgency_score = 0
+            
+            # Factor 1: Concentration percentage
+            if percentage >= 50:
+                urgency_score += 3  # Very high concentration
+            elif percentage >= 30:
+                urgency_score += 2  # High concentration
+            elif percentage >= 20:
+                urgency_score += 1  # Moderate concentration
+            
+            # Factor 2: Baseline comparison (over-representation)
+            if comparison_data:
+                ratio = comparison_data.get('concentration_ratio', 1.0)
+                if ratio >= 3.0:  # 300%+ above average
+                    urgency_score += 3
+                elif ratio >= 2.0:  # 200%+ above average
+                    urgency_score += 2
+                elif ratio >= 1.5:  # 150%+ above average
+                    urgency_score += 1
+            
+            # Factor 3: Key market priority
+            if country.lower() in key_markets:
+                urgency_score += 1
+            
+            # Factor 4: Temporal trend
+            if temporal.get('trend') == 'increasing':
+                urgency_score += 1
+            if temporal.get('temporal_spike'):
+                urgency_score += 2
+            
+            # Factor 5: Safety signals
+            if safety_signals:
+                urgency_score += 2
+            
+            # Factor 6: Data volume
+            if data_volume > 50:
+                urgency_score += 1
+            
+            # Map to urgency level
+            if urgency_score >= 7:
+                return "URGENT"
+            elif urgency_score >= 5:
+                return "HIGH"
+            elif urgency_score >= 3:
+                return "MEDIUM"
+            elif urgency_score >= 1:
+                return "LOW"
+            else:
+                return None
+        
+        # Generate country-specific recommendations
+        processed_countries = set()
+        
+        # Process countries with high concentrations first
+        sorted_countries = sorted(
+            concentrations.items(), 
+            key=lambda x: x[1], 
+            reverse=True
+        )
+        
+        for country, percentage in sorted_countries:
+            if country.lower() in processed_countries:
+                continue
+            
+            comparison_data = baseline_comparison.get(country, {})
+            urgency = calculate_urgency(country, percentage, comparison_data)
+            
+            # Determine recommendation based on pattern
+            if percentage >= 50 or (comparison_data.get('concentration_ratio', 0) >= 2.5):
+                # High concentration - needs action
+                if urgency == "URGENT":
+                    recommendation = f"{country.upper()} URGENT: Localized educational materials needed"
+                elif urgency == "HIGH":
+                    recommendation = f"{country.upper()} HIGH: Review and update localized materials"
+                else:
+                    recommendation = f"{country.upper()}: Investigate localized issue patterns"
+            elif percentage < 10 and comparison_data.get('concentration_ratio', 1.0) < 0.7:
+                # Low concentration - current approach working
+                recommendation = f"{country.upper()}: Current materials effective, maintain approach"
+            elif percentage >= 20:
+                # Moderate concentration
+                if urgency:
+                    recommendation = f"{country.upper()} {urgency}: Monitor and consider localized adjustments"
+                else:
+                    recommendation = f"{country.upper()}: Monitor geographic pattern"
+            else:
+                # Low concentration, no action needed
+                continue
+            
+            country_recommendations.append(recommendation)
+            processed_countries.add(country.lower())
+        
+        # Generate GLOBAL recommendations
+        # Check if pattern is significant enough for global consideration
+        has_high_concentration = any(p >= 30 for p in concentrations.values())
+        has_significant_spike = temporal.get('temporal_spike', {}).get('increase_factor', 0) >= 2.0
+        has_multiple_hotspots = len([p for p in concentrations.values() if p >= 20]) >= 2
+        
+        if has_high_concentration or has_significant_spike:
+            # Find top country with high concentration
+            top_country = None
+            top_percentage = 0
+            for country, percentage in concentrations.items():
+                if percentage > top_percentage and percentage >= 30:
+                    top_country = country
+                    top_percentage = percentage
+            
+            if top_country:
+                # Determine global recommendation type
+                comparison_data = baseline_comparison.get(top_country, {})
+                ratio = comparison_data.get('concentration_ratio', 1.0)
+                
+                if ratio >= 2.5:
+                    # Significant over-representation - consider for similar markets
+                    global_recommendations.append(
+                        f"GLOBAL: Consider {top_country} findings for other markets with similar characteristics"
+                    )
+                elif has_multiple_hotspots:
+                    # Multiple hotspots - cross-market pattern
+                    global_recommendations.append(
+                        "GLOBAL: Cross-market pattern detected, review global strategy"
+                    )
+                elif temporal.get('trend') == 'increasing':
+                    # Increasing trend - proactive global review
+                    global_recommendations.append(
+                        f"GLOBAL: Monitor trend globally, {top_country} may indicate emerging pattern"
+                    )
+        
+        # Add general global recommendation if significant pattern
+        if not global_recommendations and (has_high_concentration or has_significant_spike):
+            global_recommendations.append(
+                "GLOBAL: Review findings for applicability to other markets"
+            )
+        
+        return {
+            "country_specific": country_recommendations,
+            "global": global_recommendations
+        }
+    
+    def _enhance_llm_recommendations_with_geographic(
+        self,
+        llm_recommendations: list,
+        findings: dict,
+        context: AgentContext
+    ) -> list:
+        """
+        Enhance LLM-generated recommendations with formatted geographic business impact recommendations
+        """
+        geographic = findings.get('analytics', {}).get('geographic', {})
+        temporal = findings.get('analytics', {}).get('temporal', {})
+        safety_signals = context.safety_signals if isinstance(context.safety_signals, list) else []
+        data_volume = findings.get('data_retrieved', 0)
+        
+        geographic_recommendations = self._generate_geographic_business_recommendations(
+            geographic, temporal, safety_signals, data_volume
+        )
+        
+        # Combine LLM recommendations with geographic recommendations
+        enhanced = list(llm_recommendations)
+        
+        if geographic_recommendations.get('country_specific'):
+            enhanced.extend(geographic_recommendations['country_specific'])
+        
+        if geographic_recommendations.get('global'):
+            enhanced.extend(geographic_recommendations['global'])
+        
+        return enhanced
     
     def _calculate_priority(self, findings: dict, context: AgentContext, confidence: float) -> dict:
         """

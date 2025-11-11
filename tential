@@ -1,0 +1,5 @@
+{
+  "message": "Invalid request.\n\nFor 'links/0/schema', \"body\" is not an object.",
+  "documentation_url": "https://docs.github.com/rest/pulls/pulls#create-a-pull-request",
+  "status": "422"
+}

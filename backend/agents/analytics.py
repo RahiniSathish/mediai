@@ -22,13 +22,16 @@ from backend.services.analytics_service import (
     analyze_trends,
     detect_anomalies,
     detect_statistical_anomalies,
+    format_anomaly_detection,
     detect_emerging_trend,
+    enhance_emerging_trend_detection,
     extract_symptoms,
     detect_demographic_patterns,
     detect_drug_interactions,
     calculate_geographic_baseline_comparison,
     analyze_geographic_patterns,
     compare_products,
+    format_product_comparison,
     calculate_confidence_score,
     categorize_insight
 )
@@ -119,11 +122,32 @@ class AnalyticsAgent(BaseAgent):
                             if trend_result.get('monthly_counts') and len(trend_result['monthly_counts']) > 1:
                                 try:
                                     monthly_series = pd.Series(trend_result['monthly_counts'])
-                                    emerging = detect_emerging_trend(monthly_series, threshold=3.0)
+                                    # Use enhanced detection with pattern name
+                                    keyword = None
+                                    if context.query:
+                                        query_lower = context.query.lower()
+                                        symptom_keywords = ['taste', 'sensory', 'safety', 'adverse', 'packaging', 'fatigue', 'dizziness', 'nausea']
+                                        for kw in symptom_keywords:
+                                            if kw in query_lower:
+                                                keyword = kw
+                                                break
+                                    
+                                    emerging = enhance_emerging_trend_detection(
+                                        monthly_series,
+                                        pattern_name=keyword or context.query,
+                                        historical_data=context.retrieved_data[:50] if context.retrieved_data else None,
+                                        threshold=3.0
+                                    )
                                     if emerging:
                                         analytics_results['emerging_trend'] = emerging
                                 except Exception:
-                                    pass  # Skip if can't detect emerging trend
+                                    # Fallback to basic detection
+                                    try:
+                                        emerging = detect_emerging_trend(monthly_series, threshold=3.0)
+                                        if emerging:
+                                            analytics_results['emerging_trend'] = emerging
+                                    except:
+                                        pass  # Skip if can't detect emerging trend
                     else:
                         # Even without dates, provide basic temporal info
                         analytics_results['temporal'] = {
@@ -188,6 +212,11 @@ class AnalyticsAgent(BaseAgent):
                 product_comparison = compare_products(df, keyword=keyword)
                 if product_comparison.get('comparison'):
                     analytics_results['product_comparison'] = product_comparison
+                    
+                    # Format product comparison with requirements format
+                    formatted_comparison = format_product_comparison(product_comparison, keyword=keyword)
+                    if formatted_comparison.get('formatted'):
+                        analytics_results['product_comparison_formatted'] = formatted_comparison
             
             # 4. Reporter Type Patterns (Enhanced: demographic ratios)
             if 'reporter_type' in df.columns:
@@ -263,6 +292,14 @@ class AnalyticsAgent(BaseAgent):
                 anomalies = detect_statistical_anomalies(monthly_counts, threshold=2.5)
                 if anomalies.get('anomalies'):
                     analytics_results['anomalies'] = anomalies
+                    
+                    # Format anomaly detection with root cause analysis
+                    formatted_anomalies = format_anomaly_detection(
+                        anomalies,
+                        context_data=context.retrieved_data[:100] if context.retrieved_data else None
+                    )
+                    if formatted_anomalies.get('formatted'):
+                        analytics_results['anomalies_formatted'] = formatted_anomalies
             
             # Calculate confidence score for insights
             statistical_sig = 1.0 - analytics_results.get('temporal', {}).get('p_value', 1.0) if analytics_results.get('temporal', {}).get('p_value') else 0.5
