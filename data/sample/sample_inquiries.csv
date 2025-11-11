@@ -1,0 +1,20 @@
+Description,Trade Name,Country,Case Created On,Reporter Type
+Patient reports fatigue after starting medication,Product X,Germany,2023-10-15,Patient
+Doctor notes increased fatigue complaints in elderly patients,Product X,Germany,2023-11-02,Doctor
+Severe fatigue reported by patient aged 72,Product X,Germany,2023-11-20,Patient
+Packaging issue - damaged box received,Product Y,Spain,2023-11-05,Patient
+Missing instructions in package,Product Y,Spain,2023-11-12,Patient
+Box arrived damaged,Product Y,Spain,2023-11-18,Patient
+Patient experienced dizziness,Product X,France,2023-10-20,Patient
+Dizziness reported by multiple patients,Product X,France,2023-11-10,Doctor
+Nausea and dizziness combination,Product X,France,2023-11-25,Patient
+Dosing question from patient,Product Z,Italy,2023-10-10,Patient
+Confusion about correct dosage,Product Z,Italy,2023-10-25,Patient
+Need clarification on dosing schedule,Product Z,Italy,2023-11-15,Patient
+Skin rash reported,Product X,Germany,2023-10-05,Patient
+Allergic reaction - skin rash,Product X,Germany,2023-10-28,Doctor
+Rash appeared after 2 weeks of use,Product X,Germany,2023-11-15,Patient
+Headache complaints increasing,Product Y,France,2023-11-01,Doctor
+Multiple headache reports this month,Product Y,France,2023-11-20,Doctor
+Patient reports persistent headaches,Product Y,France,2023-11-28,Patient
+

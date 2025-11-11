@@ -1,0 +1,101 @@
+Case_ID,Description,Trade_Name,Country,Reporter_Type,Case_Created_On,Language,Severity,Status
+1001,Customer complained about packaging being too tight to open.,Tramadol,Italy,Customer,2024-09-07,Mixed (EN/ES),High,Open
+1002,Pharmacist noted dosage confusion among elderly patients using Product Z.,Product Z,UK,HCP,2024-09-12,German,Medium,Resolved
+1003,Patient reported mild headache after dose of Aspirin.,Aspirin,Portugal,Patient,2024-08-25,English,Low,Closed
+1004,Patient reported mild headache after dose of Product X.,Product X,Brazil,Patient,2024-09-30,Mixed (EN/ES),Low,Resolved
+1005,Patient reported dizziness after taking Panadol.,Panadol,Mexico,Pharmacist,2024-09-14,Mixed (EN/PT),Low,Open
+1006,HCP observed allergic reaction with Product Y.,Product Y,Mexico,Customer,2024-08-19,Spanish,High,Resolved
+1007,Pharmacist noted dosage confusion among elderly patients using Product X.,Product X,Germany,Patient,2024-07-18,Mixed (EN/ES),Medium,Resolved
+1008,Patient reported mild headache after dose of Panadol.,Panadol,Germany,HCP,2024-10-11,English,High,Investigating
+1009,Customer mentioned strange smell from Panadol packaging.,Panadol,Italy,HCP,2024-08-22,Portuguese,Medium,Resolved
+1010,Pharmacist noted dosage confusion among elderly patients using Aspirin.,Aspirin,Italy,HCP,2024-08-12,Portuguese,High,Investigating
+1011,Pharmacist noted dosage confusion among elderly patients using Product Z.,Product Z,Brazil,HCP,2024-09-30,English,High,Resolved
+1012,Patient reported stomach upset after taking Product Y.,Product Y,Mexico,Pharmacist,2024-09-09,Mixed (EN/PT),Medium,Open
+1013,Patient reported stomach upset after taking Tramadol.,Tramadol,France,Customer,2024-09-27,French,Low,Resolved
+1014,HCP observed allergic reaction with Product Y.,Product Y,Mexico,Pharmacist,2024-08-15,Mixed (EN/ES),Low,Closed
+1015,Patient said instructions missing in Tramadol package.,Tramadol,UK,Pharmacist,2024-09-05,French,Medium,Investigating
+1016,Pharmacist noted dosage confusion among elderly patients using Aspirin.,Aspirin,Mexico,Customer,2024-07-15,Mixed (EN/ES),Medium,Closed
+1017,HCP observed allergic reaction with Product Z.,Product Z,UK,Patient,2024-09-19,German,Medium,Open
+1018,Patient reported dizziness after taking Aspirin.,Aspirin,France,Customer,2024-08-23,Mixed (EN/ES),Medium,Resolved
+1019,Patient reported dizziness after taking Aspirin.,Aspirin,Italy,Pharmacist,2024-07-04,Mixed (EN/ES),Medium,Open
+1020,Patient said instructions missing in Product X package.,Product X,Germany,Pharmacist,2024-07-06,French,Medium,Investigating
+1021,Patient reported dizziness after taking Ibuprofen.,Ibuprofen,Mexico,Customer,2024-10-09,Portuguese,High,Open
+1022,HCP observed allergic reaction with Product Y.,Product Y,Spain,Customer,2024-07-22,Portuguese,Medium,Open
+1023,Patient said instructions missing in Product Z package.,Product Z,France,HCP,2024-07-21,German,Medium,Open
+1024,Pharmacist noted dosage confusion among elderly patients using Product Y.,Product Y,Italy,Customer,2024-09-08,German,Medium,Closed
+1025,HCP observed allergic reaction with Product X.,Product X,Mexico,Customer,2024-09-12,Mixed (EN/ES),Medium,Investigating
+1026,Patient reported mild headache after dose of Aspirin.,Aspirin,Mexico,Customer,2024-07-05,Mixed (EN/ES),High,Investigating
+1027,Patient reported stomach upset after taking Product Y.,Product Y,France,Patient,2024-07-15,German,Medium,Resolved
+1028,Customer complained about packaging being too tight to open.,Product X,Italy,Customer,2024-07-07,Portuguese,Medium,Open
+1029,Patient said instructions missing in Product Y package.,Product Y,Italy,Pharmacist,2024-07-27,Mixed (EN/ES),High,Closed
+1030,Customer complained about packaging being too tight to open.,Product Y,Italy,Patient,2024-07-26,French,Low,Closed
+1031,Customer mentioned strange smell from Ibuprofen packaging.,Ibuprofen,UK,Patient,2024-07-23,Spanish,Low,Investigating
+1032,Customer mentioned strange smell from Aspirin packaging.,Aspirin,Portugal,Patient,2024-09-22,Spanish,Low,Investigating
+1033,Patient reported stomach upset after taking Tramadol.,Tramadol,Germany,Patient,2024-07-24,French,Medium,Resolved
+1034,Patient reported dizziness after taking Aspirin.,Aspirin,France,HCP,2024-07-27,Mixed (EN/PT),High,Open
+1035,Customer mentioned strange smell from Product Y packaging.,Product Y,Brazil,Customer,2024-08-13,Portuguese,Medium,Investigating
+1036,Doctor observed increased fatigue in patients taking Product Y.,Product Y,Spain,HCP,2024-09-15,English,High,Closed
+1037,Pharmacist noted dosage confusion among elderly patients using Panadol.,Panadol,Spain,Pharmacist,2024-08-01,Spanish,Medium,Closed
+1038,Patient reported mild headache after dose of Product Y.,Product Y,Portugal,HCP,2024-09-20,Portuguese,Medium,Open
+1039,Patient reported mild headache after dose of Product Z.,Product Z,France,HCP,2024-09-12,Mixed (EN/PT),Low,Closed
+1040,Patient reported mild headache after dose of Aspirin.,Aspirin,Brazil,Pharmacist,2024-09-02,Portuguese,Low,Open
+1041,HCP observed allergic reaction with Product Z.,Product Z,Portugal,Pharmacist,2024-08-28,Portuguese,High,Closed
+1042,HCP observed allergic reaction with Panadol.,Panadol,UK,Patient,2024-09-05,Mixed (EN/ES),Medium,Resolved
+1043,Patient reported stomach upset after taking Product Z.,Product Z,Mexico,Customer,2024-10-28,German,High,Investigating
+1044,Patient reported mild headache after dose of Panadol.,Panadol,Mexico,Customer,2024-09-18,English,High,Closed
+1045,HCP observed allergic reaction with Product X.,Product X,Spain,Customer,2024-08-29,English,Medium,Closed
+1046,Customer complained about packaging being too tight to open.,Panadol,UK,Patient,2024-09-28,German,Low,Resolved
+1047,Patient reported dizziness after taking Product Z.,Product Z,France,Patient,2024-09-05,Mixed (EN/PT),Low,Investigating
+1048,HCP observed allergic reaction with Tramadol.,Tramadol,Germany,HCP,2024-09-02,Spanish,Medium,Resolved
+1049,Customer complained about packaging being too tight to open.,Product Y,Portugal,HCP,2024-07-07,Mixed (EN/ES),Medium,Investigating
+1050,Pharmacist noted dosage confusion among elderly patients using Product X.,Product X,France,HCP,2024-07-01,Mixed (EN/ES),Medium,Open
+1051,Patient reported dizziness after taking Ibuprofen.,Ibuprofen,Brazil,Customer,2024-10-22,Portuguese,High,Investigating
+1052,Patient reported mild headache after dose of Product Z.,Product Z,Brazil,HCP,2024-08-07,French,High,Resolved
+1053,Patient reported stomach upset after taking Panadol.,Panadol,Brazil,HCP,2024-10-27,German,Medium,Investigating
+1054,HCP observed allergic reaction with Product X.,Product X,Spain,Pharmacist,2024-09-19,German,Medium,Open
+1055,Patient reported stomach upset after taking Product Y.,Product Y,Italy,Patient,2024-09-28,Mixed (EN/ES),Low,Open
+1056,HCP observed allergic reaction with Ibuprofen.,Ibuprofen,Mexico,Pharmacist,2024-07-02,German,High,Investigating
+1057,Patient reported stomach upset after taking Product Y.,Product Y,Mexico,Patient,2024-10-09,Portuguese,High,Investigating
+1058,Patient said instructions missing in Product X package.,Product X,Portugal,Pharmacist,2024-10-29,Portuguese,Medium,Open
+1059,Patient reported dizziness after taking Product Y.,Product Y,Mexico,Patient,2024-08-06,German,Low,Open
+1060,Patient reported mild headache after dose of Aspirin.,Aspirin,UK,Pharmacist,2024-10-25,Mixed (EN/ES),Medium,Resolved
+1061,Customer complained about packaging being too tight to open.,Ibuprofen,Mexico,Pharmacist,2024-08-17,Mixed (EN/PT),Low,Investigating
+1062,Customer complained about packaging being too tight to open.,Product Y,Italy,Customer,2024-09-17,Mixed (EN/PT),Low,Closed
+1063,HCP observed allergic reaction with Panadol.,Panadol,Brazil,Patient,2024-09-20,French,High,Closed
+1064,Patient said instructions missing in Product Z package.,Product Z,Brazil,Patient,2024-08-06,Mixed (EN/ES),Low,Open
+1065,Patient reported stomach upset after taking Panadol.,Panadol,Mexico,Pharmacist,2024-10-01,French,High,Open
+1066,HCP observed allergic reaction with Product Y.,Product Y,Brazil,Patient,2024-10-11,Spanish,Low,Closed
+1067,Patient reported mild headache after dose of Panadol.,Panadol,Italy,Patient,2024-08-11,Spanish,High,Resolved
+1068,HCP observed allergic reaction with Aspirin.,Aspirin,UK,Pharmacist,2024-10-17,Portuguese,High,Closed
+1069,Customer mentioned strange smell from Product Y packaging.,Product Y,Germany,Pharmacist,2024-08-09,Mixed (EN/ES),Low,Investigating
+1070,Patient reported mild headache after dose of Aspirin.,Aspirin,Spain,HCP,2024-10-04,German,Low,Investigating
+1071,Patient reported mild headache after dose of Aspirin.,Aspirin,UK,Pharmacist,2024-08-12,English,Low,Open
+1072,Customer mentioned strange smell from Product Y packaging.,Product Y,Brazil,Pharmacist,2024-07-30,Spanish,Low,Resolved
+1073,Patient reported stomach upset after taking Aspirin.,Aspirin,Germany,Customer,2024-08-30,Portuguese,Medium,Closed
+1074,Patient reported mild headache after dose of Aspirin.,Aspirin,Spain,Pharmacist,2024-09-02,French,Low,Investigating
+1075,Doctor observed increased fatigue in patients taking Product Y.,Product Y,Italy,HCP,2024-10-25,Mixed (EN/PT),Medium,Resolved
+1076,Patient reported dizziness after taking Tramadol.,Tramadol,Brazil,Patient,2024-10-12,Spanish,Low,Investigating
+1077,Patient said instructions missing in Tramadol package.,Tramadol,Italy,Customer,2024-07-22,French,High,Open
+1078,HCP observed allergic reaction with Tramadol.,Tramadol,Portugal,Pharmacist,2024-10-16,Mixed (EN/ES),High,Closed
+1079,HCP observed allergic reaction with Panadol.,Panadol,UK,Patient,2024-08-13,Portuguese,High,Closed
+1080,Patient reported dizziness after taking Aspirin.,Aspirin,Mexico,Customer,2024-09-20,French,Low,Closed
+1081,Patient reported mild headache after dose of Product X.,Product X,Brazil,Customer,2024-10-10,Mixed (EN/PT),Low,Closed
+1082,Patient reported mild headache after dose of Product Y.,Product Y,UK,Patient,2024-09-21,German,High,Investigating
+1083,Customer mentioned strange smell from Ibuprofen packaging.,Ibuprofen,France,Customer,2024-08-07,Mixed (EN/ES),Low,Resolved
+1084,Patient reported dizziness after taking Ibuprofen.,Ibuprofen,UK,Customer,2024-10-24,Spanish,Low,Resolved
+1085,Patient reported dizziness after taking Product X.,Product X,Spain,Patient,2024-08-27,Mixed (EN/ES),Low,Investigating
+1086,Patient reported stomach upset after taking Ibuprofen.,Ibuprofen,Brazil,Customer,2024-09-08,French,High,Resolved
+1087,Doctor observed increased fatigue in patients taking Aspirin.,Aspirin,Portugal,Customer,2024-09-09,French,Medium,Open
+1088,Doctor mentioned nausea cases for Ibuprofen.,Ibuprofen,Spain,Customer,2024-09-23,Mixed (EN/PT),High,Resolved
+1089,Patient reported stomach upset after taking Tramadol.,Tramadol,Germany,Customer,2024-08-25,French,Medium,Closed
+1090,Customer complained about packaging being too tight to open.,Product Z,Germany,HCP,2024-09-23,Mixed (EN/PT),Low,Open
+1091,Customer mentioned strange smell from Product X packaging.,Product X,UK,Customer,2024-07-05,French,Low,Investigating
+1092,Patient reported mild headache after dose of Aspirin.,Aspirin,Mexico,Patient,2024-07-11,French,Low,Closed
+1093,Patient reported stomach upset after taking Product X.,Product X,France,HCP,2024-07-05,French,Medium,Investigating
+1094,Customer complained about packaging being too tight to open.,Product X,Spain,Customer,2024-09-18,Mixed (EN/PT),Medium,Closed
+1095,Customer mentioned strange smell from Tramadol packaging.,Tramadol,Portugal,HCP,2024-07-13,Portuguese,High,Resolved
+1096,Patient reported dizziness after taking Panadol.,Panadol,Brazil,HCP,2024-08-28,German,Low,Investigating
+1097,Customer mentioned strange smell from Ibuprofen packaging.,Ibuprofen,France,Pharmacist,2024-08-05,Mixed (EN/ES),Low,Resolved
+1098,Customer mentioned strange smell from Tramadol packaging.,Tramadol,Germany,Pharmacist,2024-08-25,Portuguese,Low,Investigating
+1099,Doctor observed increased fatigue in patients taking Tramadol.,Tramadol,Italy,Customer,2024-08-23,Mixed (EN/PT),Medium,Closed
+1100,Customer mentioned strange smell from Product X packaging.,Product X,France,Patient,2024-07-16,Mixed (EN/ES),Low,Investigating
