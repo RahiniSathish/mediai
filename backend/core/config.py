@@ -37,6 +37,18 @@ class Config:
     NORMALIZE_TEXT: bool = True  # Apply text normalization (lowercase, clean URLs, etc.)
     LEMMATIZE_TEXT: bool = False  # Apply lemmatization (may reduce semantic meaning)
     
+    # Azure Embeddings (optional)
+    AZURE_EMBEDDING_ENDPOINT = os.getenv("AZURE_ADA_LARGE_BASE_URL", "")
+    AZURE_EMBEDDING_API_KEY = os.getenv("AZURE_ADA_LARGE_API_KEY", "")
+    AZURE_EMBEDDING_API_VERSION = os.getenv("AZURE_EMBEDDING_API_VERSION", "2023-05-15")
+    AZURE_EMBEDDING_DEPLOYMENT_NAME = os.getenv("AZURE_ADA_LARGE_DEPLOYMENT_NAME", "text-embedding-3-large")
+    AZURE_EMBEDDING_DIMENSION = 3072  # text-embedding-3-large dimension
+    
+    @property
+    def use_azure_embeddings(self):
+        """Check if Azure embeddings are configured"""
+        return bool(self.AZURE_EMBEDDING_ENDPOINT and self.AZURE_EMBEDDING_API_KEY)
+    
     # Determine which LLM provider to use
     @property
     def use_azure_openai(self):
@@ -53,3 +65,4 @@ class Config:
         return getattr(self, key, default)
 
 config = Config()
+

@@ -4,8 +4,8 @@ File upload routes
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from typing import List
 import uuid
-from backend.services.data_management import process_uploaded_file
-from backend.config import config
+from backend.database.data import process_uploaded_file
+from backend.core.config import config
 
 router = APIRouter()
 

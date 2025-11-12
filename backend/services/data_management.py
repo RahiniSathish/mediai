@@ -6,9 +6,9 @@ import pandas as pd
 import uuid
 from io import BytesIO
 from backend.services.pii_service import redact_pii
-from backend.services.embedding_service import generate_and_store_embeddings
-from backend.config import config
-from backend.services.text_preprocessing import (
+from backend.database.embedding_store import store_embeddings
+from backend.core.config import config
+from backend.services.preprocessing import (
     normalize_text,
     combine_text_with_metadata,
     preprocess_inquiry_text
@@ -111,7 +111,7 @@ async def process_uploaded_file(file_contents: bytes, filename: str) -> dict:
         inquiries.append(inquiry)
     
     # Generate embeddings and store
-    await generate_and_store_embeddings(inquiries)
+    await store_embeddings(inquiries)
     
     return {
         "dataset_id": dataset_id,
